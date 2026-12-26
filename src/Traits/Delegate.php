@@ -68,10 +68,4 @@ trait Delegate
     {
         parent::__unserialize($data);
     }
-
-    #[Override]
-    public function __wakeup(): void
-    {
-        parent::__wakeup();
-    }
 }
