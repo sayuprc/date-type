@@ -12,7 +12,7 @@ return ECSConfig::configure()
     ])
     ->withRootFiles()
     ->withSpacing(Option::INDENTATION_SPACES, PHP_EOL)
-    ->withPhpCsFixerSets(psr2: true, psr12: true)
+    ->withPreparedSets(psr12: true)
     ->withRules([
         \PhpCsFixer\Fixer\ArrayNotation\ArraySyntaxFixer::class,
         \PhpCsFixer\Fixer\ArrayNotation\NoMultilineWhitespaceAroundDoubleArrowFixer::class,

@@ -51,6 +51,9 @@ trait Delegate
         return self::create(parent::__set_state($array));
     }
 
+    /**
+     * @return array<mixed>
+     * */
     #[Override]
     public function __serialize(): array
     {
