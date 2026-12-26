@@ -55,7 +55,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * The resulting time is always 00:00:00 in the new instance.
      */
     #[Override]
-    public function add(DateInterval $interval): ImmutableDate
+    public function add(DateInterval $interval): static
     {
         [$yearInterval, $monthInterval, $dayInterval] = $this->splitIntervalComponents($interval);
 
@@ -93,7 +93,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * The resulting time is always 00:00:00 in the new instance.
      */
     #[Override]
-    public function sub(DateInterval $interval): ImmutableDate
+    public function sub(DateInterval $interval): static
     {
         [$yearInterval, $monthInterval, $otherInterval] = $this->splitIntervalComponents($interval);
 
@@ -137,13 +137,13 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
     }
 
     #[Override]
-    public function setDate(int $year, int $month, int $day): ImmutableDate
+    public function setDate(int $year, int $month, int $day): static
     {
         return self::create(parent::setDate($year, $month, $day));
     }
 
     #[Override]
-    public function setISODate(int $year, int $week, int $dayOfWeek = 1): ImmutableDate
+    public function setISODate(int $year, int $week, int $dayOfWeek = 1): static
     {
         return self::create(parent::setISODate($year, $week, $dayOfWeek));
     }
@@ -156,7 +156,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * the time is exactly midnight, consistent with the class's purpose.
      */
     #[Override]
-    public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): ImmutableDate
+    public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): static
     {
         return self::create($this);
     }
@@ -184,7 +184,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * @return static A new ImmutableDate instance with the date from the timestamp and time reset to midnight.
      */
     #[Override]
-    public function setTimestamp(int $timestamp): ImmutableDate
+    public function setTimestamp(int $timestamp): static
     {
         return self::create(parent::setTimestamp($timestamp));
     }
@@ -197,7 +197,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * is reset to 00:00:00 via `self::create`.
      */
     #[Override]
-    public function setTimezone(DateTimeZone $timezone): ImmutableDate
+    public function setTimezone(DateTimeZone $timezone): static
     {
         return self::create(parent::setTimezone($timezone));
     }
