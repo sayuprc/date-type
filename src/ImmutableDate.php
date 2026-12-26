@@ -131,7 +131,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      * @throws DateMalformedStringException
      */
     #[Override]
-    public function modify(string $modifier): ImmutableDate
+    public function modify(string $modifier): static
     {
         return self::create(parent::modify($modifier));
     }
@@ -266,7 +266,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
         return $this->modifyUnit(Operator::Sub, $value, $unit);
     }
 
-    private function modifyUnit(Operator $operator, int $value, Unit $unit): ImmutableDate
+    private function modifyUnit(Operator $operator, int $value, Unit $unit): static
     {
         $modifiedDate = $this->modify($operator->value . $value . $unit->value);
 

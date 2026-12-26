@@ -9,7 +9,8 @@
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^13.0",
-        "symplify/easy-coding-standard": "^13.0"
+        "symplify/easy-coding-standard": "^13.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0"
     },
     "license": "MIT",
     "autoload": {
