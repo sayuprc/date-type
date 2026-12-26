@@ -221,7 +221,7 @@ class ImmutableDate extends DateTimeImmutable implements DateInterface
      */
     public function addMonths(int $month = 1): static
     {
-        return  self::create($this->addModify($month, Unit::Month));
+        return self::create($this->addModify($month, Unit::Month));
     }
 
     public function addDays(int $day = 1): static

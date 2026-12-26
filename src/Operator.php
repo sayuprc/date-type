@@ -7,5 +7,6 @@ namespace DateType;
 enum Operator: string
 {
     case Add = '+';
+
     case Sub = '-';
 }

@@ -7,7 +7,9 @@ namespace DateType;
 enum Unit: string
 {
     case Year = 'year';
+
     case Month = 'month';
+
     case Day = 'day';
 
     public function isOverflowable(): bool
