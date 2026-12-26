@@ -1,0 +1,46 @@
+[tasks.build]
+description = "Build docker image"
+run = '''
+docker build -t date-type:0.x . \
+  --build-arg UID="$(id -u)" \
+  --build-arg GID="$(id -g)" \
+  --build-arg USERNAME="$(id -un)" \
+  --build-arg GROUPNAME="$(id -gn)"
+'''
+
+[tasks.up]
+description = "Start the container"
+run = "docker compose up -d"
+
+[tasks.down]
+description = "Delete the container"
+run = "docker compose down"
+
+[tasks.php]
+description = "Enter php container"
+run = "docker compose exec php bash"
+raw = true
+
+[tasks.composer-install]
+description = "Install composer packages"
+run = "docker compose run --rm php composer install"
+
+[tasks.test]
+description = "Run PHPUnit"
+run = "docker compose run --rm php composer test"
+
+[tasks.phpstan]
+description = "Run PHPStan"
+run = "docker compose run --rm php composer phpstan"
+
+[tasks.phpstan-clear-cache]
+description = "Clear PHPStan cache"
+run = "docker compose exec php composer phpstan-clear-cache"
+
+[tasks.ecs]
+description = "Run ecs"
+run = "docker compose exec php composer ecs"
+
+[tasks.ecs-fix]
+description = "Run ecs fix"
+run = "docker compose exec php composer ecs-fix"
